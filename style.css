@@ -1,0 +1,233 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(180deg,#fff4d6,#7ed6c2);
+    color:#2c3e50;
+    overflow-x:hidden;
+}
+
+/* Fondo */
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+    background:
+    radial-gradient(circle at top right,
+    rgba(255,255,255,.25),transparent 25%),
+
+    radial-gradient(circle at bottom left,
+    rgba(255,255,255,.2),transparent 20%);
+}
+
+/* HERO */
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px;
+}
+
+.hero-content{
+    background:rgba(255,255,255,.18);
+    backdrop-filter:blur(18px);
+    border-radius:35px;
+    padding:50px;
+    width:85%;
+    max-width:950px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    animation:fadeUp 1s ease;
+}
+
+.hero h1{
+    font-size:3.8rem;
+    color:#e17055;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:1.2rem;
+    line-height:1.8;
+}
+
+/* CONTENIDO */
+.board{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(360px,1fr));
+    gap:30px;
+    padding:50px;
+}
+
+/* CARDS */
+.card{
+    background:rgba(255,255,255,.35);
+    backdrop-filter:blur(15px);
+    border-radius:30px;
+    padding:30px;
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+    transition:.35s ease;
+    overflow:hidden;
+    position:relative;
+}
+
+.card::before{
+    content:"📌";
+    position:absolute;
+    top:14px;
+    right:20px;
+    font-size:1.7rem;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.large{
+    grid-column:span 2;
+}
+
+.card h2{
+    color:#d35400;
+    margin-bottom:18px;
+    font-size:2rem;
+}
+
+.card p{
+    line-height:1.9;
+    margin-bottom:15px;
+    font-size:1.02rem;
+}
+
+/* IMÁGENES GRANDES */
+.main-image{
+    width:100%;
+    height:320px;
+    object-fit:cover;
+    border-radius:22px;
+    margin-top:20px;
+    display:block;
+    transition:.4s ease;
+}
+
+.main-image:hover{
+    transform:scale(1.02);
+}
+
+/* GRID DE PLATOS */
+.food-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+/* TARJETAS DE PLATOS */
+.food-card{
+    background:linear-gradient(135deg,#ffeaa7,#fab1a0);
+    border-radius:24px;
+    overflow:hidden;
+    transition:.35s ease;
+    min-height:420px;
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 5px 18px rgba(0,0,0,.12);
+}
+
+.food-card:hover{
+    transform:translateY(-6px) scale(1.02);
+}
+
+/* ESPACIO DE IMAGEN */
+.food-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    display:block;
+    background:#dfe6e9;
+}
+
+/* CONTENIDO DE TARJETA */
+.food-card h3{
+    color:#c0392b;
+    padding:15px 18px 5px;
+    font-size:1.2rem;
+}
+
+.food-card p{
+    padding:0 18px 18px;
+    flex-grow:1;
+}
+
+/* INGREDIENTES */
+.ingredients{
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    margin-top:20px;
+}
+
+.ingredient{
+    background:#00b894;
+    color:white;
+    padding:14px 22px;
+    border-radius:50px;
+    font-weight:600;
+    transition:.3s ease;
+    cursor:pointer;
+}
+
+.ingredient:hover{
+    transform:scale(1.08);
+    background:#019875;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:35px;
+    color:#555;
+    font-size:1rem;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+    .large{
+        grid-column:span 1;
+    }
+
+    .food-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:2.3rem;
+    }
+
+    .board{
+        padding:25px;
+    }
+
+    .hero-content{
+        padding:35px;
+    }
+}
